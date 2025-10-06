@@ -1,0 +1,47 @@
+body{
+    font-family: Verdana, Geneva, Tahoma, Verdana, sans-serif;
+}
+
+.form-student{
+    width: 90%;
+    margin: 45px;
+}
+form{
+    width: 500px;
+    margin-left: 350px;
+}
+input{
+    border-radius: 3px;
+    border-color: lightgray;
+    width: 500px;
+    height: 30px;
+}
+button{
+    border-radius: 3px;
+    width: 120px;
+    height: 30px;
+    background-color: green;
+    border-style: none;
+    font-size: 13px;
+    color: white;
+}
+
+table{
+    width: 100%;
+}
+table, th, td{
+    border-collapse: collapse;
+}
+tr{
+    border-bottom: 1px solid lightgray;
+}
+thead{
+    border-bottom: 2px solid black;
+    text-align: left;
+    height: 45px;
+    border-top: 1px solid lightgrey;
+}
+tr:nth-child(even){
+    background-color: lightgray;
+}
+

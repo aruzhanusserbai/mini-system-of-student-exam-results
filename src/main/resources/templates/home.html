@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{homeStyle.css}">
+</head>
+<body>
+<div class="container">
+    <div class="form-student">
+        <form th:action="@{/student}" th:object="${student}" method="post">
+            <input type="hidden" th:field="*{id}" />
+            <p>Name: </p><input type="text" th:field="*{name}" placeholder="Insert name:" required/>
+            <p>Surname: </p><input type="text" th:field="*{surname}" placeholder="Insert surname:" required/>
+            <p>Exam: </p><input type="number" th:field="*{exam}" placeholder="Insert exam:" required/>
+            <input type="hidden" name="mark" value="O" />
+            <p><button type="submit">ADD STUDENT</button></p>
+        </form>
+    </div>
+
+    <div class="list-student">
+        <table>
+            <thead>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Surname</th>
+                <th>Exam</th>
+                <th>Mark</th>
+            </thead>
+            <tbody>
+                <tr th:each="student: ${students}" th:style="${student.exam} < 50 ? 'color: red' : 'color: black'">
+                    <td th:text="${student.id}"></td>
+                    <td th:text="${student.name}"></td>
+                    <td th:text="${student.surname}"></td>
+                    <td th:text="${student.exam}"></td>
+                    <td th:text="${student.mark}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
